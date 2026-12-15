@@ -1,4 +1,4 @@
--- MPS-DB-001 META ProbSolve! database schema  v1.0.0
+-- MPS-DB-001 META ProbSolve! database schema  v1.0.1 (CR-003: added indexes for problem summary query)
 CREATE DATABASE IF NOT EXISTS meta_probsolve;
 USE meta_probsolve;
 
@@ -101,3 +101,7 @@ CREATE TABLE events_news (
   category VARCHAR(30),
   FOREIGN KEY (created_by) REFERENCES users(user_id)
 );
+
+-- CR-003: indexes to speed up the problem summary dashboard
+CREATE INDEX idx_problem_votes_problem ON problem_votes(problem_id);
+CREATE INDEX idx_problems_status ON problems(status);
