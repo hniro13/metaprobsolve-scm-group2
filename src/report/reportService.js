@@ -1,8 +1,9 @@
 const db = require('../db');
 
 async function getProblemSummary() {
+  // CR-002: newest problems first so the PDF report shows recent problems at the top
   const problems = await db.query(
-    'SELECT problem_id, title, category, status FROM problems WHERE status <> ?',
+    'SELECT problem_id, title, category, status, created_at FROM problems WHERE status <> ? ORDER BY created_at DESC',
     ['Closed']
   );
   for (const problem of problems) {
@@ -13,7 +14,7 @@ async function getProblemSummary() {
     problem.voteTotal = Number(votes[0].total);
     problem.avgRating = votes[0].avgRating === null ? null : Number(votes[0].avgRating);
   }
-  return { generatedAt: new Date().toISOString(), problems };
+  return { generatedAt: new Date().toISOString(), problems, exportable: true };
 }
 
 module.exports = { getProblemSummary };
