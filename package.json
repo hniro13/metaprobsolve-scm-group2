@@ -1,6 +1,6 @@
 {
   "name": "meta-probsolve",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "META ProbSolve!: A Problem Solving System of FKMT Faculty",
   "main": "src/server.js",
   "scripts": {
@@ -12,7 +12,8 @@
     "bcryptjs": "^2.4.3",
     "express": "^4.21.0",
     "express-session": "^1.18.0",
-    "mysql2": "^3.11.0"
+    "mysql2": "^3.11.0",
+    "pdfkit": "^0.15.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.14.0",
