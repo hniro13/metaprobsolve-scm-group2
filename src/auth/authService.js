@@ -16,8 +16,9 @@ async function findUserByEmail(email) {
 }
 
 async function login(email, password) {
+  // CR-001: only the email is normalised. The password must reach bcrypt exactly as typed,
+  // because every valid password contains upper-case letters (UC002 complexity rule).
   const cleanEmail = email.trim().toLowerCase();
-  const cleanPassword = password.trim().toLowerCase();
 
   const user = await findUserByEmail(cleanEmail);
   if (!user || !user.is_active) {
@@ -27,7 +28,7 @@ async function login(email, password) {
     return { ok: false, message: 'Your account is temporarily locked.' };
   }
 
-  const match = await bcrypt.compare(cleanPassword, user.password_hash);
+  const match = await bcrypt.compare(password, user.password_hash);
   if (!match) {
     await db.query('UPDATE users SET failed_attempts = failed_attempts + 1 WHERE user_id = ?', [user.user_id]);
     return { ok: false, message: 'Invalid username or password. Please try again.' };
