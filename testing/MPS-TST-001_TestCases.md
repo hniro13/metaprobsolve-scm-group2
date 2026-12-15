@@ -33,5 +33,5 @@
 
 ## Test Execution Record
 | TC ID | Result | Tested by | Date | Notes |
-|---|---|---|---|---|
-| (fill in during testing) | | | | |
+|TC-01 to TC-07, TC-09 to TC-12, TC-14, TC-15|PASS|Farysha|16/12/2026|Automated: 26/26 tests, 10/10 suites passed, Actions run #__|
+| TC-08, TC-13 |Not executed |Farysha |16/12/2026 |Manual UI tests; no deployed test server. Access rules covered by TC-04 |
