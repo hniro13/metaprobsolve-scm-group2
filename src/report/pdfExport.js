@@ -2,7 +2,6 @@ const PDFDocument = require('pdfkit');
 
 // CR-002 (FR018): build the problem summary report as a PDF Buffer
 function build(summary) {
-  const reportTitle = "Problem Summary";
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({ margin: 50 });
     const chunks = [];
