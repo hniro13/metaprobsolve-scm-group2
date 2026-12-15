@@ -1,11 +1,12 @@
 # MPS-REQ-002 Requirements List
-**Project:** META ProbSolve! | **CI ID:** MPS-REQ-002 | **Version:** 1.0.0 | **Owner:** Project Manager
+**Project:** META ProbSolve! | **CI ID:** MPS-REQ-002 | **Version:** 1.1.0 | **Owner:** Project Manager
 **Source:** MPS-REQ-001 Software Requirement Specification (SRS) version 1.0
 
 ## Revision History
 | Version | Change | Author |
 |---|---|---|
 | 1.0.0 | Requirement list extracted from SRS v1.0 for Requirement Baseline v1.0.0-req | Project Manager |
+| 1.1.0 | Added FR018 (PDF export) approved by CCB under CR-002 | Project Manager |
 
 This list is the controlled, version-tracked copy of the requirements in the SRS. Any new or changed requirement must come through an approved Change Request.
 
@@ -29,6 +30,7 @@ This list is the controlled, version-tracked copy of the requirements in the SRS
 | FR015 | Delete event and news | Admin | CR015 |
 | FR016 | Update event and news | Admin | CR016 |
 | FR017 | View event and news | User, Admin | CR017 |
+| FR018 | Export problem summary report to PDF (added by CR-002) | User, Admin | - |
 
 ## Quality Requirements
 | QR ID | Quality requirement | Related FR |
